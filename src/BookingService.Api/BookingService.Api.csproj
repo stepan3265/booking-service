@@ -3,6 +3,10 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <!-- XML-комментарии /// попадают в файл .xml, оттуда их читает Swagger -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Не требовать комментарий у каждого публичного класса -->
+    <NoWarn>$(NoWarn);1591;1573</NoWarn>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
