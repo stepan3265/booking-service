@@ -38,7 +38,7 @@ public class EventSeat
     public void Reserve(Guid bookingId)
     {
         if (Status != SeatStatus.Available)
-            throw new DomainException($"Место {Seat?.Number} уже занято.");
+            throw new SeatNotAvailableException(Seat.Number);
 
         Status = SeatStatus.Reserved;
         BookingId = bookingId;

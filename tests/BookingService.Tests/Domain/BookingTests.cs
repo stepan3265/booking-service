@@ -52,7 +52,8 @@ public class BookingTests
         var @event = CreateEvent();
         Book(@event, 1);
 
-        Assert.Throws<DomainException>(() => Book(@event, 1, 2));
+        var ex = Assert.Throws<SeatNotAvailableException>(() => Book(@event, 1, 2));
+        Assert.Equal(1, ex.SeatNumber);
     }
 
     [Fact]

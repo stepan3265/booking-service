@@ -1,9 +1,10 @@
+using BookingService.Application.Common;
 using BookingService.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingService.Infrastructure.Persistence;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IAppDbContext
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Venue> Venues => Set<Venue>();
